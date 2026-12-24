@@ -1,10 +1,24 @@
 name: Publish Study Studio Code release
 
 on:
-  push:
-    paths:
-      - ".github/workflows/release.yml"
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version tag (for example v1.4.2)"
+        required: true
+        type: string
+      apk_url:
+        description: "Direct download URL for the APK, provided at run time"
+        required: true
+        type: string
+      sha256:
+        description: "Expected SHA-256 checksum of the APK"
+        required: true
+        type: string
+      release_title:
+        description: "Title for the GitHub Release"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -13,30 +27,23 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Download APK from the public download site
+      - name: Download APK from the URL provided at run time
+        env:
+          VERSION: ${{ inputs.version }}
+          APK_URL: ${{ inputs.apk_url }}
+          SHA256: ${{ inputs.sha256 }}
         run: |
-          curl -fL --retry 5 --retry-delay 10 -o StudyStudioCode-v1.4.1.apk https://18081-agrj4zpagodgzqaykao43vrevm.instabox.tech/StudyStudioCode-v1.4.1.apk
-          echo "ca8cadebdcfd52866cc3a06fafab37b1c14f8bbe75bcc5113e8cdd5eb6bcc523  StudyStudioCode-v1.4.1.apk" | sha256sum -c -
-          ls -lh StudyStudioCode-v1.4.1.apk
+          apk_file="StudyStudioCode-${VERSION}.apk"
+          curl -fL --retry 5 --retry-delay 10 -o "$apk_file" "$APK_URL"
+          echo "${SHA256}  ${apk_file}" | sha256sum --check --strict -
+          ls -lh "$apk_file"
+
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          RELEASE_TITLE: ${{ inputs.release_title }}
         run: |
-          cat > notes.md <<'EOF'
-          # Study Studio Code v1.4.1
-
-          أول إصدار للجمهور من Study Studio Code، by Belal.
-
-          - محرر Code-OSS الكامل محليًا على موبايل أندرويد، بالطول أو بالعرض
-          - Java 25 مدمجة وجاهزة من أول فتح، من غير تحميل إضافي ولا خطوات تثبيت
-          - Python وNode وGit وTerminal مدمجين
-          - إكستنشنز من Open VSX
-          - تحديثات داخلية صغيرة موقعة
-          - أندرويد 10 أو أحدث، arm64، الحجم حوالي 283 ميجا
-
-          الموقع: https://study-studiocode.rf.gd/
-
-          APK SHA-256: ca8cadebdcfd52866cc3a06fafab37b1c14f8bbe75bcc5113e8cdd5eb6bcc523
-          Signing certificate SHA-256: e2aaee06ee0ce9d0298c10fc4459f0834c5879047ae5c07116459034fa2e9e96
-          EOF
-          gh release create v1.4.1 StudyStudioCode-v1.4.1.apk --repo "$GITHUB_REPOSITORY" --title "Study Studio Code v1.4.1" --notes-file notes.md
+          apk_file="StudyStudioCode-${VERSION}.apk"
+          printf '# %s\n\nDownload the APK attached to this release.\n' "$RELEASE_TITLE" > notes.md
+          gh release create "$VERSION" "$apk_file" --repo "$GITHUB_REPOSITORY" --title "$RELEASE_TITLE" --notes-file notes.md
