@@ -1,0 +1,42 @@
+name: Publish Study Studio Code release
+
+on:
+  push:
+    paths:
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from the public download site
+        run: |
+          curl -fL --retry 5 --retry-delay 10 -o StudyStudioCode-v1.4.1.apk https://18081-agrj4zpagodgzqaykao43vrevm.instabox.tech/StudyStudioCode-v1.4.1.apk
+          echo "ca8cadebdcfd52866cc3a06fafab37b1c14f8bbe75bcc5113e8cdd5eb6bcc523  StudyStudioCode-v1.4.1.apk" | sha256sum -c -
+          ls -lh StudyStudioCode-v1.4.1.apk
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          # Study Studio Code v1.4.1
+
+          أول إصدار للجمهور من Study Studio Code، by Belal.
+
+          - محرر Code-OSS الكامل محليًا على موبايل أندرويد، بالطول أو بالعرض
+          - Java 25 مدمجة وجاهزة من أول فتح، من غير تحميل إضافي ولا خطوات تثبيت
+          - Python وNode وGit وTerminal مدمجين
+          - إكستنشنز من Open VSX
+          - تحديثات داخلية صغيرة موقعة
+          - أندرويد 10 أو أحدث، arm64، الحجم حوالي 283 ميجا
+
+          الموقع: https://study-studiocode.rf.gd/
+
+          APK SHA-256: ca8cadebdcfd52866cc3a06fafab37b1c14f8bbe75bcc5113e8cdd5eb6bcc523
+          Signing certificate SHA-256: e2aaee06ee0ce9d0298c10fc4459f0834c5879047ae5c07116459034fa2e9e96
+          EOF
+          gh release create v1.4.1 StudyStudioCode-v1.4.1.apk --repo "$GITHUB_REPOSITORY" --title "Study Studio Code v1.4.1" --notes-file notes.md
