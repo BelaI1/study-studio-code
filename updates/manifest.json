@@ -1,6 +1,6 @@
 {
   "app": "study-studio-code",
-  "latestComponent": "1.4.2",
+  "latestComponent": "1.4.3",
   "minAppVersion": "1.3.0",
   "patches": [
     {
@@ -98,6 +98,30 @@
       "size": 7612,
       "sha256": "d5f51751f92935ea3d96be05fcd2b80a2ef79025c3fa73fb2d763222f5f6708e",
       "notes": "Updates now come from GitHub, even if the server sleeps."
+    },
+    {
+      "from": "1.4.2",
+      "to": "1.4.3",
+      "url": "patch-1.4.2-to-1.4.3.zip",
+      "size": 7766,
+      "sha256": "65452f694321cc158ee6f500eb65e4f1cb09a99480a8e96f48ff2564c960ef83",
+      "notes": "Fixes the update chain after an app upgrade."
+    },
+    {
+      "from": "1.4.1",
+      "to": "1.4.3",
+      "url": "patch-1.4.1-to-1.4.3.zip",
+      "size": 7766,
+      "sha256": "9853dcfd6b456a02c8275640138e930cf1a9f09a59738298cddbabdbd9219095",
+      "notes": "Fixes the update chain. Updates from GitHub."
+    },
+    {
+      "from": "1.4.0",
+      "to": "1.4.3",
+      "url": "patch-1.4.0-to-1.4.3.zip",
+      "size": 49032,
+      "sha256": "42a158a68f139e1cad4331520a33fe3286882b0ceb0364e23063178b5d2db028",
+      "notes": "Fixes the update chain. Welcome by Belal, updates from GitHub."
     }
   ],
   "fullApk": {
