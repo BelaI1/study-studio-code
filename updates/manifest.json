@@ -1,0 +1,108 @@
+{
+  "app": "study-studio-code",
+  "latestComponent": "1.4.2",
+  "minAppVersion": "1.3.0",
+  "patches": [
+    {
+      "from": "1.2.0",
+      "to": "1.2.1",
+      "url": "patch-1.2.0-to-1.2.1.zip",
+      "size": 15540,
+      "sha256": "ae67e39ac90188eebc2142b8e8a87f447b27e02836ec9366c0bd13a6b64a1f8c",
+      "notes": "Test patch: proves in-app updates work. Welcome text updated."
+    },
+    {
+      "from": "1.2.1",
+      "to": "1.2.2",
+      "url": "patch-1.2.1-to-1.2.2.zip",
+      "size": 5213,
+      "sha256": "ec5c2e1f3fa248ebcf332875b6681fb0d4ed5a51543997885eadcae2bc7ce22c",
+      "notes": "Fixes the download progress display during in-app updates."
+    },
+    {
+      "from": "1.2.2",
+      "to": "1.2.3",
+      "url": "patch-1.2.2-to-1.2.3.zip",
+      "size": 8132,
+      "sha256": "f5a7e47ef870fa86a3c001ee0bc4e60a90cf4377dc450efe1987dce78f31d337",
+      "notes": "Announcements now arrive within minutes while the app is open: checks on open, every 5\u2026"
+    },
+    {
+      "from": "1.3.0",
+      "to": "1.3.1",
+      "url": "patch-1.3.0-to-1.3.1.zip",
+      "size": 6451,
+      "sha256": "6d00d94b855b5f68f077b9043fca3032c1f8b0cdcfafa515593193bb837db6a1",
+      "notes": "Admin announcements now also arrive as real Android notifications (optional in\u2026"
+    },
+    {
+      "from": "1.3.1",
+      "to": "1.3.2",
+      "url": "patch-1.3.1-to-1.3.2.zip",
+      "size": 19670,
+      "sha256": "1c1f0c551cf689ce6c1e4beb93d2eb8455ee91dd8a3d3b563fbc5aaa44703fc8",
+      "notes": "Java toolchain now downloads from mirror sources automatically if the primary source\u2026"
+    },
+    {
+      "from": "1.3.1",
+      "to": "1.3.3",
+      "url": "patch-1.3.1-to-1.3.3.zip",
+      "size": 26350,
+      "sha256": "6855efd725ed5fdcb3698cdab1ba2cf9e2da12eee01baea44c11fb0e823c92bb",
+      "notes": "Fixes the update install button on phones. Includes Java mirror sources."
+    },
+    {
+      "from": "1.3.2",
+      "to": "1.3.3",
+      "url": "patch-1.3.2-to-1.3.3.zip",
+      "size": 20470,
+      "sha256": "8c5c3df0f6c0f525eecbe84fa0c5e1313ce4399d9e6359ad8ec54f9ef0bea118",
+      "notes": "Fixes the update install button on phones."
+    },
+    {
+      "from": "1.3.1",
+      "to": "1.3.4",
+      "url": "patch-1.3.1-to-1.3.4.zip",
+      "size": 26349,
+      "sha256": "37315f1bd2df5fed765c1cb51240761d3a20135c2ed285d55374e29fb52629d7",
+      "notes": "Fixes update button. Java from GitHub first."
+    },
+    {
+      "from": "1.3.3",
+      "to": "1.3.4",
+      "url": "patch-1.3.3-to-1.3.4.zip",
+      "size": 12832,
+      "sha256": "1fceb9a8c20e3534e25e9c4e116483b327091978f3d139c7e0ce364d60b4ddd7",
+      "notes": "Java downloads from GitHub first."
+    },
+    {
+      "from": "1.3.4",
+      "to": "1.4.1",
+      "url": "patch-1.3.4-to-1.4.1.zip",
+      "size": 41520,
+      "sha256": "8d8ef26b93bd036a29b9f24b6e7e5d6791787d7a619cf30a1ecf4a948feec065",
+      "notes": "Welcome now says by Belal."
+    },
+    {
+      "from": "1.4.0",
+      "to": "1.4.1",
+      "url": "patch-1.4.0-to-1.4.1.zip",
+      "size": 48212,
+      "sha256": "90b2ea17981cd75001a8df06357e466d08099272a3d92090cedf0d3b38851ab4",
+      "notes": "Welcome now says by Belal."
+    },
+    {
+      "from": "1.4.1",
+      "to": "1.4.2",
+      "url": "patch-1.4.1-to-1.4.2.zip",
+      "size": 7612,
+      "sha256": "d5f51751f92935ea3d96be05fcd2b80a2ef79025c3fa73fb2d763222f5f6708e",
+      "notes": "Updates now come from GitHub, even if the server sleeps."
+    }
+  ],
+  "fullApk": {
+    "version": "1.4.1",
+    "url": "https://study-studiocode.rf.gd/",
+    "notes": "Optional full update: Java 25 built in, by Belal on the start screen."
+  }
+}
