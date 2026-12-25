@@ -25,8 +25,8 @@ laptop yet and want to start programming from the device they already own.
 
 <p align="center">
   <img src="https://study-studiocode.rf.gd/shot-welcome.jpg" alt="Welcome screen" width="240">
-  <img src="https://study-studiocode.rf.gd/shot-editor.jpg" alt="Editing and running Python" width="240">
-  <img src="https://study-studiocode.rf.gd/shot-extensions.jpg" alt="Extensions from Open VSX" width="240">
+  <img src="https://study-studiocode.rf.gd/shot-editor-v2.jpg" alt="Editing and running Python" width="240">
+  <img src="https://study-studiocode.rf.gd/shot-extensions-v2.jpg" alt="Extensions from Open VSX" width="240">
 </p>
 
 ## Features
